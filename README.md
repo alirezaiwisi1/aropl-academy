@@ -4,6 +4,8 @@
 
 <h1 align="center"><img src="assets/senpai-academy.png" width="100%" alt="SenPai Academy"></h1>
 
+**Android:** [Build and use aropl academy](android/README.md) with your own AI chat.
+
 <p align="center"><strong>Learn anything with your AI agent.</strong></p>
 
 **Open this repository in your agent** and tell it your goal. Build a Python app, order lunch in French, or study for a physics exam. SenPai Academy gives your agent teaching instructions in Markdown. It plans lessons, checks your work and helps you pick up where you stopped.

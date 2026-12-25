@@ -1,0 +1,26 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+android {
+    namespace 'io.aropl.academy'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.aropl.academy'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+}
+
+// Only these public files belong in the APK, never a learner's notebook.
+def tutorAssets = tasks.register('prepareTutorAssets', Sync) {
+    from('../adapters/CHAT.md', '../LICENSE')
+    into(layout.buildDirectory.dir('generated/tutorAssets'))
+}
+android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/tutorAssets'))
+preBuild.dependsOn(tutorAssets)
+
+dependencies { testImplementation 'junit:junit:4.13.2' }

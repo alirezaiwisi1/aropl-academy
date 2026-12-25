@@ -1,0 +1,11 @@
+<resources>
+    <string name="intro">درس را در چت‌بات خودت شروع کن. راهنمای مدرس همراه با متن تو کپی می‌شود یا به برنامه‌ای که انتخاب می‌کنی فرستاده می‌شود. برای ادامه، پایان جلسه از مدرس یک خلاصه بگیر و دفعهٔ بعد اینجا وارد کن.</string>
+    <string name="label">هدف یادگیری یا خلاصهٔ جلسهٔ قبل</string>
+    <string name="example">۱۵ دقیقه وقت دارم. کمکم کن به فرانسوی ناهار سفارش بدهم.</string>
+    <string name="share">انتخاب برنامه</string>
+    <string name="copy">کپی برای چت</string>
+    <string name="invalid">هدف یا خلاصه را وارد کن (حداکثر ۳۲٬۷۶۸ نویسه).</string>
+    <string name="unavailable">راهنمای مدرس بارگذاری نشد.</string>
+    <string name="copied">کپی شد. متن را در چت خودت جای‌گذاری کن.</string>
+    <string name="no_target">برنامهٔ سازگاری پیدا نشد. از «کپی برای چت» استفاده کن.</string>
+</resources>

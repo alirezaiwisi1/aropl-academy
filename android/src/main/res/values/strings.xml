@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name" translatable="false">aropl academy</string>
+    <string name="intro">Start a lesson in your own AI chat. Share or copy the tutor instructions together with your text. To resume later, ask your tutor for a short handoff and paste it here next time.</string>
+    <string name="label">Learning goal or previous handoff</string>
+    <string name="example">I have 15 minutes. Help me order lunch in French.</string>
+    <string name="share">Choose an app</string>
+    <string name="copy">Copy for chat</string>
+    <string name="invalid">Enter a goal or handoff (up to 32,768 characters).</string>
+    <string name="unavailable">Tutor instructions could not be loaded.</string>
+    <string name="copied">Copied. Paste the text into your chat.</string>
+    <string name="no_target">No compatible app. Use Copy for chat instead.</string>
+</resources>
