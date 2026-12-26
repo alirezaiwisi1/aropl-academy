@@ -4,7 +4,7 @@
 
 <h1 align="center"><img src="assets/senpai-academy.png" width="100%" alt="سنپای آکادمی · SenPai Academy"></h1>
 
-**اندروید:** [راهنمای ساخت و استفاده از aropl academy](android/README.md) با چت‌بات دلخواهت.
+**اندروید:** [راهنمای ساخت و استفاده از Aropl Academy](android/README.md) با چت‌بات دلخواهت.
 
 <p align="center" dir="rtl"><strong>با ایجنت خودت هرچی دوست داری یاد بگیر.</strong></p>
 

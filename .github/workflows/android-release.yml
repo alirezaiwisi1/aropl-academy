@@ -6,7 +6,7 @@ on:
     inputs:
       tag:
         description: Release tag
-        default: v1.0.0
+        default: v1.0.1
 
 permissions:
   contents: write
@@ -44,13 +44,16 @@ jobs:
           "$bt"/apksigner verify --print-certs "$apk" | tee certs.txt
           grep -qi 'b3d5b13dd8ef9c2d8b480b1913bb00a56551c63b0881a93b59a4c9d3b35e5d22' <(tr -d ':' < certs.txt | tr 'A-F' 'a-f')
           unzip -l "$apk" | grep -E 'assets/(CHAT.md|LICENSE|academy.html)'
-          cp "$apk" aropl-academy-1.0.apk
-          sha256sum aropl-academy-1.0.apk > SHA256SUMS.txt
+          v=$(sed -n "s/^ *versionName '\\(.*\\)'$/\\1/p" android/build.gradle)
+          test -n "$v"; echo "VERSION=$v" >> "$GITHUB_ENV"
+          test -f ".github/release-notes-$v.md"
+          cp "$apk" "aropl-academy-$v.apk"
+          sha256sum "aropl-academy-$v.apk" > SHA256SUMS.txt
       - name: Publish release (Latest)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="${{ inputs.tag }}"; [ -n "$tag" ] || tag="${GITHUB_REF_NAME}"
-          gh release create "$tag" aropl-academy-1.0.apk SHA256SUMS.txt \
+          gh release create "$tag" "aropl-academy-$VERSION.apk" SHA256SUMS.txt \
             --target "${GITHUB_SHA}" --latest \
-            --title "aropl academy 1.0 for Android" --notes-file .github/release-notes-1.0.md
+            --title "Aropl Academy $VERSION for Android" --notes-file ".github/release-notes-$VERSION.md"
