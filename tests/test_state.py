@@ -73,22 +73,62 @@ class State(unittest.TestCase):
     def test_conversion_and_post_verdict_help_are_different(self):
         exam = dict(START, mode="assessment")
         cue = dict(op="aid", hint=2, source="concept")
-        self.send(exam)
+        self.assertEqual(self.send(exam)["assessment"], "in progress")
         self.send(cue, fail=True)
         self.send(dict(op="convert"), cue, OBS, CLOSE)
         self.assertEqual(self.cli()["check"], "due")
+        self.assertEqual(self.cli()["assessment"], "due now")
         judge = dict(op="judge", result="Solo pass", critique="Try smaller values")
         self.send(exam, OBS, judge)
+        self.assertEqual(self.cli()["assessment"], "evaluated, pending close")
+        self.send(cue, fail=True)
+        self.assertEqual(self.cli()["hint"], 0)
         self.send(dict(START, id="b", task="Round a price"), cue)
         self.assertIn("- Verdict: Solo pass", self.file.read_text())
         self.assertIn("- AfterExam: yes", self.file.read_text())
         self.assertEqual(self.cli()["check"], "due")
+        status = self.cli()
+        self.assertEqual((status["assessment"], status["mode"], status["after"], status["open"]),
+                         ("evaluated, pending close", "practice", 1, 2))
         self.send(OBS, CLOSE)
         self.assertEqual(self.cli()["check"], "none")
+        self.assertFalse(self.cli()["evaluated"])
         text = (self.root / "sessions/0002.md").read_text()
         self.assertIn("- Assessment: solo", text)
         self.assertIn("## After assessment", text)
         self.assertIn("due 3", self.file.read_text())
+
+    def test_return_guidance_uses_attempt_state_not_the_calendar(self):
+        exam = dict(START, mode="assessment")
+        status = self.send(exam)
+        self.assertEqual(status["action"], "protect_test")
+        self.assertEqual(self.send(OBS)["action"], "await_verdict")
+        self.assertEqual(self.send(dict(op="judge", result="Pass", critique="Verified"))["action"],
+                         "preserve_verdict")
+        self.assertEqual(self.send(dict(START, id="b", task="New task"))["action"],
+                         "resume_practice")
+        self.assertEqual(self.send(dict(op="aid", hint=3, source="clue"))["action"],
+                         "resume_assisted")
+        self.assertEqual(self.send(OBS)["action"], "preserve_observation")
+        self.assertEqual(self.send(CLOSE)["action"], "continue")
+        self.send(exam, dict(op="convert"), OBS, CLOSE)
+        self.assertEqual(self.cli()["action"], "offer_check")
+        self.assertEqual(self.send(START)["action"], "resume_practice")
+
+    def test_unknown_assessment_cannot_be_judged_or_misreported_as_ready(self):
+        exam = dict(START, mode="assessment")
+        self.assertEqual(self.send(exam)["action"], "protect_test")
+        status = self.send(dict(OBS, outcome="unknown", evidence="No observable answer"))
+        self.assertEqual(status["action"], "repair_assessment")
+        self.send(dict(op="judge", result="Pass", critique="No evidence"), fail=True)
+
+    def test_repeated_prompt_cannot_be_credited_as_transfer(self):
+        self.send(START, OBS, CLOSE)
+        repeated = dict(START, id="b")
+        attempt = dict(OBS, outcome="transfer", transfer="changed units",
+                       evidence="Solved the same prompt again")
+        self.send(repeated, attempt, fail=True)
+        self.assertEqual(self.cli()["after"], 1)
 
     def test_scheduling_and_holds_are_independent(self):
         self.send(dict(op="consider", check="due"), fail=True)
@@ -135,6 +175,7 @@ class State(unittest.TestCase):
         old = self.file.read_bytes()
         status = self.cli()
         self.assertEqual((status["hint"], status["mode"], status["result"]), (3, "practice", "manual"))
+        self.assertEqual(status["action"], "reconcile")
         self.send(OBS, CLOSE, fail=True)
         self.assertEqual(self.file.read_bytes(), old)
 

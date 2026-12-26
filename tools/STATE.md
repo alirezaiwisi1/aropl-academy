@@ -77,6 +77,8 @@ Events are ordered. Use single-line text for each field. Keep raw source files a
 
 Before an assessment, check for prior exposure to that exact solution. Keep the same item for a repeated question even when an attempt ID changes. A previously recorded item permits at most recognition. The current attempt may be H0 but cannot verify fresh independence. Use another item only for genuinely different work. Do not equate topic similarity with repetition. If earlier Markdown lacks item IDs, compare the actual exercise and evidence manually. Never infer freshness from a missing ID.
 
+Use `assessment` for the same assessment status shown in the course overview. For example, `evaluated, pending close` means the verdict stands even if `mode` is now practice. The scheduling marker `check` can stay due until close. It cannot reopen an exam. The open session and the count of closed sessions are independent of that verdict.
+
 Status includes after, open, mode, hint, check, considered, consider (a decision is due), held (any current hold), evaluated (a saved pending verdict), course status and revision. These counts do not measure mastery. The Mentor checks meaning, help sources, original evidence and any credit for transfer. The engine cannot detect an omitted hint, an invented submission or a misunderstood goal. Set completion or opt-in maintenance in PROFILE.md with the learner. A completed course can take a requested standalone assessment without reopening.
 
 ## Storage and recovery
@@ -89,3 +91,19 @@ Status includes after, open, mode, hint, check, considered, consider (a decision
 ## Optional review before an observation
 
 An observe event may include a nested [review](QUALITY.md) with question identical to the open task. The engine checks its consistency before accepting the observation. It retains only the resulting Finding from the review in the attempt log. Never insert an unchecked draft into the evidence field. Unknown supports only unknown and cannot create a learner error. Partial and negative findings cannot justify credit for successful application. Use separate observations for independently supported skills. The existing permission, assistance and repeated-item rules still apply. Use the same checks by hand in plain Markdown.
+
+## Next turn
+
+Use the status field `action` as a local suggestion. The same decisions work directly from Markdown. The learner can always pause. A due date, a return or an automated suggestion cannot start a test.
+
+| Action | Decision |
+| --- | --- |
+| `reconcile` | Read the manual checkpoint before proposing any change. Respect the recorded assessment protections. |
+| `protect_test`, `repair_assessment`, `await_verdict` | Withhold clues. Repair an assessment with no usable observation, or evaluate once a submission is recorded. |
+| `preserve_verdict` | The item is graded. Keep feedback after grading separate and leave the session open. |
+| `resume_practice`, `resume_assisted` | Continue this attempt with its actual help. A new instructor cannot reset it. |
+| `preserve_observation` | Keep the result. Wait for the learner's next choice or agreed close. |
+| `offer_check`, `consider_check` | Offer a due check or consider its usefulness. Respect a decline. |
+| `continue`, `complete` | Follow the learner's request. Keep a completed course closed unless reopening was agreed. |
+
+A draft from `--preview` describes a possible next state. Use a fresh status read after saving. No action supplies consent or determines subject correctness.

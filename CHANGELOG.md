@@ -1,5 +1,45 @@
 # SenPai Academy changes
 
+## v0.6.0 · 2026-12-25 · Protocol 0.4
+
+- Guide the next turn from the open attempt. Distinguish an offered check from an active test and a completed judgment. Preserve prior assistance when changing tutors.
+- Separate current performance from delayed evidence. Keep real gaps distinct, account for intervening Markdown work and avoid counting repeated items as fresh attempts.
+- Teach the full rule before relying on an example. Check a new decision before claiming transfer. Add [fresh chat checks](docs/TESTING.md#fresh-chats-and-delayed-evidence) with synthetic tasks. Keep ten skills, optional Python and plain Markdown.
+- Protect adjacent teaching stages with explicit precedence. Active tests, lecture-style locks, feedback checkpoints, direct lesson requests, handoffs and finished-course rechecks now keep their own boundaries.
+- Make interactive explanations deliberate. Temporary, saved and evolving modes are separate, coded experiences require specific approval, and the local reference demonstrates a paused, keyboard-accessible, text-equivalent animation with reduced-motion behavior.
+- Extend the offline capability inventory to 262 cases, including planning gates and interactive quality and consent checks. The new cases are structural and remain unrun against live providers.
+- Add an offline interactive quality gate for generated code-plus-animation demos. It rejects missing snapshots, unsynchronized state, missing text fallback, unsafe external resources and unwired motion controls. Luna smoke drafts across Python, math, French and networking were checked against it.
+
+### فارسی
+
+- تصمیم برای ادامهٔ درس بر اساس وضعیت همان تمرین گرفته می‌شود. موعد آزمون، آزمون فعال و پاسخ داوری‌شده از هم جدا می‌مانند.
+- در گزارش ماندگاری، تمرین بین دو جلسه، دریافت کمک و تکرار سؤال لحاظ می‌شود. بازگشت بعد از چند هفته به‌تنهایی چیزی را ثابت نمی‌کند.
+- برای سنجش آموزش، حل مسئله‌ای با شرط تازه از تکرار مثال جدا شد. ساختار ده مهارت و امکان استفاده بدون نصب حفظ شده است.
+
+## v0.5.0 · 2026-12-26 · Protocol 0.4
+
+[Release checklist](https://github.com/MatinSenPai/senpai-academy/issues/9) · [Milestone](https://github.com/MatinSenPai/senpai-academy/milestone/2)
+
+### English
+
+- Add a [manual version check](UPDATES.md), opt-in weekly reminders and a separately approved starter installation in a new folder. The starter includes a short introduction and a release marker.
+- Teach unfamiliar skills with a worked example and a guided step. Course placement can use everyday language. A learner can skip it, ask for a direct drill or request an explanation alone.
+- Keep project work in the learner's hands while allowing small teaching examples. Require agreement before switching an active assessment to practice.
+- Keep submitted tests protected through evaluation. Preserve the strongest help on each attempt and leave the session open on a pause. The [optional checker](tools/QUALITY.md#keep-the-evidence-scope-fixed) detects changes to an agreed evidence scope.
+- Share assessment status across the local state tool and course overview. Keep feedback after grading separate from earlier assistance. Add [20 six-turn conversations](tests/teaching-evals.md#matched-panel) for matched evaluation.
+- Split the [Mentor reference](teaching/MENTOR.md) from the automatic entry point. Add 14 continuity checks and 10 programming and computer literacy regressions.
+- Remove invisible formatting controls that caused Hermes to exclude the tutor instructions. Add a check for automatic entry points and [18 first lesson scenarios](tests/teaching-evals.md#first-lessons-across-subjects). The ten skills, Markdown workflow and course records stay compatible.
+
+### فارسی
+
+- آزمون تا پایان داوری مستقل می‌ماند. هنگام مکث، جلسه باز می‌ماند و کمک هر تمرین جداگانه حفظ می‌شود. ابزار اختیاری پایتون تغییر محدودهٔ شواهد نسبت به معیار توافق‌شده را بررسی می‌کند.
+- وضعیت آزمون در ابزار محلی و نمای دوره یکسان شد. توضیح پس از داوری از کمک قبل از پاسخ جداست. ۲۰ گفت‌وگوی شش‌مرحله‌ای برای مقایسهٔ مدل‌ها اضافه شد.
+- راهنمای شروع کوتاه‌تر شد. ۱۴ سناریو برای پیگیری وضعیت و ۱۰ سناریوی برگرفته از کلاس‌های برنامه‌نویسی و کامپیوتر به تست‌ها اضافه شد.
+- بررسی نسخه با درخواست کاربر، یادآوری هفتگی اختیاری و نصب با تأیید جداگانه در پوشهٔ تازه اضافه شد.
+- برای کسی که از صفر شروع می‌کند، مدرس اول با یک مثال کوتاه توضیح می‌دهد و بعد یک قدم کوچک را به او می‌سپارد. تعیین سطح اختیاری است و می‌توان مستقیم تمرین یا فقط توضیح خواست.
+- مدرس می‌تواند نمونه نشان بدهد و اجرای پروژه را به خود دانشجو بسپارد. تبدیل آزمون فعال به تمرین هم به توافق دانشجو نیاز دارد.
+- نویسه‌های نامرئی‌ای که باعث حذف راهنمای مدرس در Hermes می‌شدند اصلاح شدند. ۱۸ سناریو برای آزمودن درس اول اضافه شد. ساختار ده مهارت، کار با Markdown و قالب پرونده‌ها حفظ شد.
+
 ## v0.4.0 · 2026-12-25 · Protocol 0.4
 
 [Release checklist](https://github.com/MatinSenPai/senpai-academy/issues/1) · [Milestone](https://github.com/MatinSenPai/senpai-academy/milestone/1)
