@@ -30,7 +30,7 @@ jobs:
       - name: Check tutor guide is inside the APK
         run: |
           apk=$(ls android/build/outputs/apk/debug/*.apk)
-          unzip -l "$apk" | grep -E 'assets/(CHAT.md|LICENSE)'
+          unzip -l "$apk" | grep -E 'assets/(CHAT.md|LICENSE|academy.html)'
           cp "$apk" aropl-academy-1.0-debug.apk
           sha256sum aropl-academy-1.0-debug.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
@@ -43,9 +43,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          src=5280543
+          src=${GITHUB_SHA::7}
           tag="android-v1.0-test-${src}"
           gh release create "$tag" aropl-academy-1.0-debug.apk SHA256SUMS.txt \
             --target "${GITHUB_SHA}" --prerelease --latest=false \
             --title "aropl academy Android 1.0 test build (${src})" \
-            --notes "Test build from main ${src}. Debug-signed with a CI-generated key: not upgradeable, not for distribution."
+            --notes "Test build ${src}: app look from aropl-academy.html, rounded logo. Debug-signed with a CI-generated key: not upgradeable, not for distribution."
