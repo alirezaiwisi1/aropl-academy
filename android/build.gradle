@@ -13,6 +13,25 @@ android {
         versionCode 1
         versionName '1.0'
     }
+
+    // The keystore is public and protected by a strong password kept only in
+    // the ACADEMY_SIGNING_PASSWORD Actions secret. Without it, release stays unsigned.
+    def signingPassword = System.getenv('ACADEMY_SIGNING_PASSWORD')
+    if (signingPassword) {
+        signingConfigs {
+            release {
+                storeFile file('signing/aropl-academy-release.p12')
+                storeType 'pkcs12'
+                storePassword signingPassword
+                keyAlias 'academy'
+                keyPassword signingPassword
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.release
+    }
 }
 
 // Only these public files belong in the APK, never a learner's notebook.
